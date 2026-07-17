@@ -135,7 +135,7 @@ export default function Onboarding() {
             <Spacer h={space.l} />
             <Card tint={colors.amberSoft}>
               <Body size="h3" center>
-                Φτιαγμένο με αγάπη από τον Ερμή, για τον καλύτερο προπονητή που ξέρει. ❤️
+                Φτιαγμένο με αγάπη από τον Ερμή. ❤️
               </Body>
             </Card>
           </View>

@@ -150,7 +150,7 @@ export default function Progress() {
               {GAMES[id].emoji} {GAMES[id].title}
             </Body>
             <Body size="body" bold color={colors.blue}>
-              {levels[id]}/10
+              {levels[id] ?? 1}/10
             </Body>
           </Row>
         ))}

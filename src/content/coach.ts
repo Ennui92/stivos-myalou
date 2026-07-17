@@ -2,21 +2,16 @@
 // Spilios coached middle distance his whole life; the app never talks
 // down to him. It talks track.
 
-export const GREETINGS_MORNING = [
-  'Καλημέρα, προπονητή!',
-  'Καλημέρα! Ωραία μέρα για προπόνηση.',
-  'Καλημέρα! Το στάδιο σε περιμένει.',
-];
-export const GREETINGS_DAY = [
-  'Γεια σου, προπονητή!',
-  'Καλώς τον πρωταθλητή!',
-  'Έτοιμος για τα χιλιόμετρα της ημέρας;',
-];
-export const GREETINGS_EVENING = [
-  'Καλησπέρα, προπονητή!',
-  'Καλησπέρα! Ένα βραδινό χαλαρό τέμπο;',
-  'Καλησπέρα! Λίγη προπόνηση πριν το βράδυ;',
-];
+export const GREETINGS_MORNING = ['Καλημέρα'];
+export const GREETINGS_DAY = ['Γεια σου'];
+export const GREETINGS_EVENING = ['Καλησπέρα'];
+
+// Greek vocative for addressing by name: Σπήλιος -> Σπήλιο, Ερμής -> Ερμή.
+export function vocative(name: string): string {
+  const n = name.trim();
+  if (n.length > 3 && n.endsWith('ς')) return n.slice(0, -1);
+  return n;
+}
 
 export const PRAISE_HIGH = [
   'Εξαιρετικά! Σαν τελευταίος γύρος στη Γκρενόμπλ!',

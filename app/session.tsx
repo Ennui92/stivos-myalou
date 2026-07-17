@@ -52,7 +52,7 @@ export default function Session() {
     const id = gamePlan[gameIx];
     results.current.push({
       id,
-      level: levels[id],
+      level: levels[id] ?? 1,
       score: result.score,
       stars: computeStars(result.score),
       detail: result.detail,
@@ -85,10 +85,10 @@ export default function Session() {
           return (
             <View style={{ flex: 1 }}>
               <Body size="small" center color={colors.inkSoft}>
-                Παιχνίδι {gameIx + 1} από 3 · Επίπεδο {levels[meta.id]}
+                Παιχνίδι {gameIx + 1} από 3 · Επίπεδο {levels[meta.id] ?? 1}
               </Body>
               <Spacer h={space.s} />
-              <C key={meta.id} level={levels[meta.id]} onDone={onGameDone} />
+              <C key={meta.id} level={levels[meta.id] ?? 1} onDone={onGameDone} />
             </View>
           );
         })()}

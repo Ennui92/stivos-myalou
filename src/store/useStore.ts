@@ -56,6 +56,7 @@ const defaultLevels: Record<GameId, number> = {
   relay: 1,
   pairs: 1,
   pattern: 1,
+  digits: 1,
 };
 
 export function todayKey(d = new Date()): string {
@@ -128,8 +129,8 @@ export const useStore = create<State>()(
         const recallPts = recallCorrect * 4;
         const points = gamePts + recallPts + 10;
 
-        const levels = { ...s.levels };
-        for (const g of games) levels[g.id] = nextLevel(levels[g.id], g.score);
+        const levels = { ...defaultLevels, ...s.levels };
+        for (const g of games) levels[g.id] = nextLevel(levels[g.id] ?? 1, g.score);
 
         // Forgiving streak: surviving one missed day keeps momentum,
         // which matters more for adherence than strict rules.
@@ -184,6 +185,13 @@ export const useStore = create<State>()(
     }),
     {
       name: 'stivos-store-v1',
+      version: 2,
+      // v2 adds the digits game: fill missing per-game levels on upgrade.
+      migrate: (persisted: unknown) => {
+        const p = persisted as Partial<State> | undefined;
+        if (p && p.levels) p.levels = { ...defaultLevels, ...p.levels };
+        return p as State;
+      },
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (s) => ({
         name: s.name,

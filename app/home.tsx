@@ -3,9 +3,17 @@ import React, { useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Medal } from '../src/components/Laurel';
 import { Body, BigButton, Card, Heading, Row, Screen, Spacer, useT } from '../src/components/ui';
-import { greeting } from '../src/content/coach';
+import { greeting, vocative } from '../src/content/coach';
 import { currentMedal, raceAvailable, todayKey, useStore } from '../src/store/useStore';
 import { colors, space } from '../src/theme';
+
+const MEDAL_SHORT: Record<string, string> = {
+  bronze: 'Χάλκινο',
+  silver: 'Ασημένιο',
+  gold: 'Χρυσό',
+  laurel: 'Στεφάνι',
+  legend: 'Θρύλος',
+};
 
 export default function Home() {
   const t = useT();
@@ -17,20 +25,31 @@ export default function Home() {
   const totalSessions = useStore((s) => s.totalSessions);
 
   const hello = useMemo(() => greeting(), []);
+  // The date line doubles as gentle daily orientation.
+  const dateLine = useMemo(() => {
+    const d = new Date().toLocaleDateString('el-GR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+    return d.charAt(0).toUpperCase() + d.slice(1);
+  }, []);
   const doneToday = lastSessionDate === todayKey();
   const race = raceAvailable(lastRaceDate);
   const medal = currentMedal(points);
 
   return (
     <Screen>
-      <Heading size="h1">{hello}</Heading>
-      <Body size="h2" color={colors.blue} bold>
-        {name}
+      <Heading size="h1">
+        {hello}, {vocative(name)}!
+      </Heading>
+      <Body size="body" color={colors.inkSoft}>
+        {dateLine}
       </Body>
       <Spacer h={space.l} />
 
       <Row style={{ gap: space.s }}>
-        <Card style={{ flex: 1, alignItems: 'center', paddingVertical: space.m }}>
+        <Card style={{ flex: 1, alignItems: 'center', paddingVertical: space.m, paddingHorizontal: space.xs }}>
           <Text style={{ fontSize: t.h1 }}>🔥</Text>
           <Body size="h2" bold>
             {streak}
@@ -39,29 +58,30 @@ export default function Home() {
             σερί ημερών
           </Body>
         </Card>
-        <Card style={{ flex: 1, alignItems: 'center', paddingVertical: space.m }}>
+        <Card style={{ flex: 1, alignItems: 'center', paddingVertical: space.m, paddingHorizontal: space.xs }}>
           <Text style={{ fontSize: t.h1 }}>💪</Text>
           <Body size="h2" bold>
             {points}
           </Body>
           <Body size="small" color={colors.inkSoft} center>
-            πόντοι δύναμης
+            πόντοι
           </Body>
         </Card>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Η πρόοδός μου"
+          accessibilityLabel="Τα μετάλλιά μου"
           onPress={() => router.push('/progress')}
           style={{ flex: 1 }}
         >
-          <Card style={{ alignItems: 'center', paddingVertical: space.m }}>
-            {medal.current ? (
-              <Medal size={t.h1 + 12} tone={medal.current.icon} />
-            ) : (
-              <Text style={{ fontSize: t.h1 }}>🎽</Text>
-            )}
+          <Card style={{ alignItems: 'center', paddingVertical: space.m, paddingHorizontal: space.xs }}>
+            <View style={{ opacity: medal.current ? 1 : 0.35, height: t.h1 + 12, justifyContent: 'center' }}>
+              <Medal size={t.h1 + 12} tone={medal.current ? medal.current.icon : 'bronze'} />
+            </View>
+            <Body size={medal.current ? 'h3' : 'h2'} bold center>
+              {medal.current ? MEDAL_SHORT[medal.current.icon] : `${medal.next.at}π`}
+            </Body>
             <Body size="small" color={colors.inkSoft} center>
-              {medal.current ? medal.current.name : 'πρώτο μετάλλιο στους 100π'}
+              {medal.current ? 'μετάλλιο' : 'για μετάλλιο'}
             </Body>
           </Card>
         </Pressable>
@@ -70,8 +90,7 @@ export default function Home() {
       <Spacer h={space.l} />
 
       <BigButton
-        label={doneToday ? 'ΚΙ ΑΛΛΗ ΠΡΟΠΟΝΗΣΗ 💪' : 'ΞΕΚΙΝΑ ΤΗΝ ΠΡΟΠΟΝΗΣΗ'}
-        color={doneToday ? colors.laurel : colors.blue}
+        label={doneToday ? 'ΠΡΟΠΟΝΗΣΗ ΞΑΝΑ' : 'ΞΕΚΙΝΑ ΤΗΝ ΠΡΟΠΟΝΗΣΗ'}
         onPress={() => router.push('/session')}
         style={{ minHeight: 96 }}
       />
@@ -94,7 +113,7 @@ export default function Home() {
           style={{ flex: 1 }}
         />
         <BigButton
-          label={race.ok ? 'Ο ΑΓΩΝΑΣ 🏆' : `ΑΓΩΝΑΣ σε ${race.daysLeft}μ`}
+          label={race.ok ? 'ΤΕΣΤ ΦΟΡΜΑΣ 🏆' : `ΤΕΣΤ σε ${race.daysLeft} μέρες`}
           small
           color={race.ok ? colors.track : colors.border}
           textColor={race.ok ? colors.white : colors.inkSoft}
@@ -102,6 +121,10 @@ export default function Home() {
           style={{ flex: 1 }}
         />
       </Row>
+      <Spacer h={space.xs} />
+      <Body size="small" center color={colors.inkSoft}>
+        Το εβδομαδιαίο τεστ μετρά τη φόρμα του μυαλού σου.
+      </Body>
 
       <Spacer h={space.m} />
       <Row style={{ gap: space.s }}>
@@ -124,6 +147,16 @@ export default function Home() {
       </Row>
 
       <Spacer h={space.l} />
+      <BigButton
+        label="Γιατί βοηθάει; Η Επιστήμη 🔬"
+        small
+        color={colors.card}
+        textColor={colors.inkSoft}
+        onPress={() => router.push('/science')}
+        style={{ borderWidth: 1, borderColor: colors.border }}
+      />
+
+      <Spacer h={space.m} />
       {totalSessions > 0 && (
         <Body size="small" center color={colors.inkSoft}>
           {totalSessions} προπονήσεις συνολικά. Η συνέπεια κερδίζει τους αγώνες.

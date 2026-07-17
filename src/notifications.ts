@@ -1,5 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import { vocative } from './content/coach';
 
 // Rotating coach reminders. Warm, short, never nagging.
 const BODIES = [
@@ -27,7 +28,7 @@ export async function setupDailyReminder(hour: number, minute: number, name: str
     const body = BODIES[new Date().getDate() % BODIES.length];
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: name ? `Γεια σου, ${name}!` : 'Στίβος του Μυαλού',
+        title: name ? `Γεια σου, ${vocative(name)}!` : 'Στίβος του Μυαλού',
         body,
       },
       trigger: {

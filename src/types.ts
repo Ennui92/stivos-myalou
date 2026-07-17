@@ -5,7 +5,8 @@ export type GameId =
   | 'trail'
   | 'relay'
   | 'pairs'
-  | 'pattern';
+  | 'pattern'
+  | 'digits';
 
 export interface GameResult {
   id: GameId;
