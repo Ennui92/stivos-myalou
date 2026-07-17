@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Στίβος του Μυαλού",
+    "slug": "stivos-myalou",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "stivos",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#faf8f4",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.ermis.stivos"
+    },
+    "android": {
+      "package": "dev.ermis.stivos",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#faf8f4",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "color": "#1d4e89"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#faf8f4",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 180
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

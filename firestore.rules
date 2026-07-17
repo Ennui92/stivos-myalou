@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each install writes under an unguessable 128-bit random device id.
+    // No list permission anywhere, so ids cannot be enumerated.
+    // Scale path: enable Anonymous auth in console and key docs by request.auth.uid.
+    match /stivos_users/{deviceId} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.resource.data.keys().size() < 40
+                            && deviceId.size() >= 20;
+      allow delete: if false;
+
+      match /sessions/{sessionId} {
+        allow get: if true;
+        allow list: if false;
+        allow create, update: if request.resource.data.keys().size() < 40;
+        allow delete: if false;
+      }
+    }
+  }
+}
